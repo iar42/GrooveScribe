@@ -81,6 +81,7 @@ import {
   constant_sticking_both_on_color_rgb,
   constant_sticking_count_on_color_rgb,
 } from './constants.js';
+import { getLanguage, setLanguage, setTranslatedContent, t } from './i18n.js';
 import * as _perm from './permutations.js';
 import * as _view from './viewHtml.js';
 import * as _grid from './gridState.js';
@@ -797,6 +798,33 @@ function GrooveWriter() {
     }
   };
 
+  // the user has clicked on the language menu
+  root.languageAnchorClick = function (event) {
+    var contextMenu = document.getElementById('languageContextMenu');
+    if (contextMenu) {
+      var anchorPoint = document.getElementById('languageAnchor');
+
+      if (anchorPoint) {
+        var anchorPos = getTagPosition(anchorPoint);
+        contextMenu.style.top = anchorPos.y + anchorPoint.offsetHeight + 'px';
+        contextMenu.style.left = anchorPos.x + anchorPoint.offsetWidth - 150 + 'px';
+      }
+      root.myGrooveUtils.showContextMenu(contextMenu);
+    }
+  };
+
+  root.languageMenuPopupClick = function (languageCode) {
+    setLanguage(languageCode);
+    root.updateLanguageLabel();
+    root.refresh_ABC(); // the legend, section headings and page title are translated too
+  };
+
+  // show the current language code next to the globe icon
+  root.updateLanguageLabel = function () {
+    var label = document.getElementById('languageCode');
+    if (label) label.textContent = getLanguage().toUpperCase();
+  };
+
   // the user has clicked on the stickings menu (at bottom)
   root.stickingsAnchorClick = function (event) {
     var contextMenu = document.getElementById('stickingsContextMenu');
@@ -1046,12 +1074,12 @@ function GrooveWriter() {
 
     switch (help_type) {
       case 'help':
-        win = window.open('./gscribe_help.html', '_blank');
+        win = window.open(t('./gscribe_help.html'), '_blank');
         win.focus();
         break;
 
       case 'about':
-        win = window.open('./gscribe_about.html', '_blank');
+        win = window.open(t('./gscribe_about.html'), '_blank');
         win.focus();
         break;
 
@@ -2125,8 +2153,8 @@ function GrooveWriter() {
 
     var author = document.getElementById('tuneAuthor').value.trim();
     if (author !== '') {
-      if (title) newTitle += ' by ' + author;
-      else newTitle = 'Groove by ' + author;
+      if (title) newTitle = t('{title} by {author}', { title: title, author: author });
+      else newTitle = t('Groove by {author}', { author: author });
     }
 
     if (!newTitle) newTitle = class_app_title;
@@ -2463,7 +2491,7 @@ function GrooveWriter() {
 
       myPablo.download(imageType, filename, function (result) {
         if (result.error) {
-          alert('An error occurred when trying to convert the sheet music to a PNG file.');
+          alert(t('An error occurred when trying to convert the sheet music to a PNG file.'));
         }
       });
     }
@@ -2474,7 +2502,7 @@ function GrooveWriter() {
       if (acceptable) {
         downloadImages('png');
       } else {
-        alert("Sorry, this browser can't export PNG images");
+        alert(t("Sorry, this browser can't export PNG images"));
       }
     });
   };
@@ -2593,9 +2621,11 @@ function GrooveWriter() {
 
     if (class_number_of_measures === 5)
       window.alert(
-        'Please be aware that the Groove Scribe is not designed to write an entire musical score.\n' +
-          'You can create as many measures as you want, but your browser may slow down as more measures are added.\n' +
-          'There are also many notation features that would be useful for score writing that are not part of Groove Scribe'
+        t(
+          'Please be aware that the Groove Scribe is not designed to write an entire musical score.\n' +
+            'You can create as many measures as you want, but your browser may slow down as more measures are added.\n' +
+            'There are also many notation features that would be useful for score writing that are not part of Groove Scribe'
+        )
       );
   };
 
@@ -2791,14 +2821,14 @@ function GrooveWriter() {
     if (root.myGrooveUtils.viewMode) {
       showHideCSS_ClassDisplay('.edit-block', true, true, 'block'); // show
 
-      if (view_edit_button) view_edit_button.innerHTML = 'Switch to VIEW mode';
+      if (view_edit_button) setTranslatedContent(view_edit_button, 'Switch to VIEW mode');
       root.myGrooveUtils.viewMode = false;
 
       if (!dontUpdateURL) root.updateCurrentURL();
     } else {
       showHideCSS_ClassDisplay('.edit-block', true, false, 'block'); // hide
 
-      if (view_edit_button) view_edit_button.innerHTML = 'Switch to EDIT mode';
+      if (view_edit_button) setTranslatedContent(view_edit_button, 'Switch to EDIT mode');
       root.myGrooveUtils.viewMode = true;
       if (!dontUpdateURL) root.updateCurrentURL();
     }
@@ -2874,12 +2904,9 @@ function GrooveWriter() {
     root.browserInfo = root.myGrooveUtils.getBrowserInfo();
     if (root.browserInfo.browser == 'MSIE' && root.browserInfo.version < 10) {
       window.alert(
-        'This browser has been detected as: ' +
-          root.browserInfo.browser +
-          ' ver: ' +
-          root.browserInfo.version +
-          '.\n' +
-          'This version of IE is unsupported.   Please use Chrome or Firefox instead'
+        t('This browser has been detected as: {browser} ver: {version}.', root.browserInfo) +
+          '\n' +
+          t('This version of IE is unsupported.   Please use Chrome or Firefox instead')
       );
     } else if (
       root.browserInfo.browser == 'Safari' &&
@@ -2887,12 +2914,9 @@ function GrooveWriter() {
       root.browserInfo.version < 535
     ) {
       window.alert(
-        'This browser has been detected as: ' +
-          root.browserInfo.browser +
-          ' ver: ' +
-          root.browserInfo.version +
-          '.\n' +
-          'This version of Safari is unsupported.   Please use Chrome instead'
+        t('This browser has been detected as: {browser} ver: {version}.', root.browserInfo) +
+          '\n' +
+          t('This version of Safari is unsupported.   Please use Chrome instead')
       );
     }
     if (root.myGrooveUtils.debugMode) {
@@ -3419,14 +3443,14 @@ function GrooveWriter() {
       ui: {
         flyout: 'bottom center', // change the flyout direction of the shares. chose from `top left`, `top center`, `top right`, `bottom left`, `bottom right`, `bottom center`, `middle left`, or `middle right` [Default: `top center`]
         button_font: false, // include the Lato font set from the Google Fonts API. [Default: `true`]
-        buttonText: 'SHARE', // change the text of the button, [Default: `Share`]
+        buttonText: t('SHARE'), // change the text of the button, [Default: `Share`]
         icon_font: false, // include the minified Entypo font set. [Default: `true`]
       },
       networks: {
         facebook: {
           before: function () {
             this.url = document.getElementById('fullURLPopupTextField').value;
-            this.description = 'Check out this groove.';
+            this.description = t('Check out this groove.');
           },
           //app_id : "839699029418014"    // staging id
           // app_id : "1499163983742002"   // MLDC id, lou created
@@ -3440,21 +3464,26 @@ function GrooveWriter() {
           before: function () {
             this.url = encodeURIComponent(document.getElementById('fullURLPopupTextField').value);
             this.description =
-              'Check out this groove:  ' + document.getElementById('fullURLPopupTextField').value;
+              t('Check out this groove:') +
+              '  ' +
+              document.getElementById('fullURLPopupTextField').value;
           },
         },
         reddit: {
           before: function () {
             this.url = document.getElementById('fullURLPopupTextField').value;
             this.title =
-              'Check out this groove: ' + document.getElementById('fullURLPopupTextField').value;
+              t('Check out this groove:') +
+              ' ' +
+              document.getElementById('fullURLPopupTextField').value;
           },
         },
         email: {
           before: function () {
             this.url = document.getElementById('fullURLPopupTextField').value;
             this.description =
-              'Check out this groove. %0A%0A ' +
+              t('Check out this groove.') +
+              ' %0A%0A ' +
               encodeURIComponent(document.getElementById('fullURLPopupTextField').value);
           },
         },
@@ -3716,7 +3745,9 @@ function GrooveWriter() {
     if (newDivision == 48 && !have_shown_mixed_division_message) {
       have_shown_mixed_division_message = true;
       alert(
-        'The MIXED subdivision allows you to create a combination of triplets and non-triplet notes in one measure.  Set every 3rd note for 16ths and every 6th note for 8th notes'
+        t(
+          'The MIXED subdivision allows you to create a combination of triplets and non-triplet notes in one measure.  Set every 3rd note for 16ths and every 6th note for 8th notes'
+        )
       );
     }
 
@@ -3730,23 +3761,21 @@ function GrooveWriter() {
     // check for incompatible odd time signature division   9/8 and 1/4notes for instance or 9/16 and 1/8notes
     if (((newDivision * class_num_beats_per_measure) / class_note_value_per_measure) % 1 != 0) {
       alert(
-        '1/' +
-          newDivision +
-          ' notes are disabled in ' +
-          class_num_beats_per_measure +
-          '/' +
-          class_note_value_per_measure +
-          ' time.  This combination would result in a half note.'
+        t(
+          '1/{division} notes are disabled in {timeSig} time.  This combination would result in a half note.',
+          {
+            division: newDivision,
+            timeSig: class_num_beats_per_measure + '/' + class_note_value_per_measure,
+          }
+        )
       );
       return;
     }
     if (isNewDivisionTriplets && class_note_value_per_measure != 4) {
       alert(
-        'Triplets are disabled in ' +
-          class_num_beats_per_measure +
-          '/' +
-          class_note_value_per_measure +
-          ' time.  Use x/4 time for triplets.'
+        t('Triplets are disabled in {timeSig} time.  Use x/4 time for triplets.', {
+          timeSig: class_num_beats_per_measure + '/' + class_note_value_per_measure,
+        })
       );
       return;
     }

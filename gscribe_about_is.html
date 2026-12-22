@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<title>Um Groove Scribe</title>
+<style>
+body {
+	margin: 30px 30px 30px 30px;
+}
+</style>
+</head>
+<body>
+
+<h1>Um Groove Scribe</h1>
+
+Groove Scribe var smíðað til að hjálpa trommuleikurum að búa til, æfa og deila grúvum.
+<ul>
+<li>Í einföldu viðmóti er auðvelt að búa til grúv og um leið verða til nótur sem má prenta og deila.
+<li>Með MIDI-spilun, stillanlegum hraða og taktmæli er auðvelt að hlusta á og æfa erfið grúv.
+<li>Það er einfalt að deila grúvi með vefslóð og viðtakandinn getur skoðað það í hvaða vafra sem er.
+</ul>
+
+<p>
+<b>Hvernig það virkar:</b>
+<p>
+Groove Scribe er skrifað í HTML og JavaScript og keyrir alfarið í vafranum.
+<a href="http://abcnotation.com/">ABC-nótnaskrift</a> er notuð til að búa til prentanlegu nóturnar.
+Þegar nótum er breytt á skjánum verður til ný ABC-nótnaskrift sem nóturnar eru teiknaðar eftir.
+Til að spila tónlistina býr Groove Scribe til <a href="http://en.wikipedia.org/wiki/MIDI">MIDI</a>-skrá og spilar hana
+í gegnum hljóðviðmót vafrans. Hljóðin í MIDI-spilaranum eru sérgerðar upptökur af trommusettum <a href="http://mikeslessons.com/">Mike Johnston</a>.
+<p>
+Öll tákn og myndir sem Groove Scribe notar og býr til eru SVG-myndir eða letur, svo viðmótið skalast í hvaða upplausn sem er án þess að gæðin tapist.
+Prófaðu að þysja inn á síðuna.
+<p>
+<b>Hvernig sveiflan virkar:</b>
+<p>
+Sveiflustikan stýrir því hve mikilli sveiflu er bætt við spilunina.
+Hún hefur ekki áhrif á prentanlegu nóturnar. Sveiflan verður til með því að seinka uppslögunum í taktinum.
+Uppslögin eru „e“ og „a“ í sextándapartsgrúvi (1e&amp;a) og „&amp;“ í áttundapartsgrúvi (1&amp;2&amp;3&amp;4&amp;).
+Þegar MIDI-skráin er búin til lengir forritið niðurslögin og styttir uppslögin.
+Sveifluprósentan segir til um hve stórum hluta af lengd nótunnar uppslaginu er seinkað.
+(NýSeinkun = VenjulegSeinkun + (VenjulegSeinkun * Sveifluprósenta))
+
+<h3>Fólkið:</h3>
+<ul>
+<li><a href="http://www.montulli.org/lou/">Lou Montulli</a> -- Forritun.
+<li><a href="http://mikeslessons.com/">Mike Johnston</a> -- Innblásturinn að forritinu. Lykilsamstarf um eiginleika og hönnun.
+<li><a href="http://www.bradfilip.com/">Brad Filip</a> -- Grafísk hönnun.
+</ul>
+
+<h3>Opinn hugbúnaður</h3>
+<ul>
+<li>Groove Scribe er opinn hugbúnaður með <a href="http://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html">GPL v2.0</a>-leyfi.
+Frumkóðinn er aðgengilegur á <a href="https://github.com/montulli/GrooveScribe">GitHub</a>.
+</ul>
+
+<p>
+<b>Eftirfarandi pakkar og tækni eru notuð í verkefninu:</b>
+<ul>
+	<li>abc2svg.js: <a href="http://moinejf.free.fr/js/">http://moinejf.free.fr/js/</a> Frábær hugbúnaður. Groove Scribe væri ekki til án hans. Takk, Jef!
+	<li>Midi.js: <a href="http://mudcu.be/midi-js/">http://mudcu.be/midi-js/</a>
+	<li>Share this: <a href="https://github.com/carrot/share-button">https://github.com/carrot/share-button</a>
+	<li>Abc Notation: <a href="http://abcnotation.com/">http://abcnotation.com/</a>
+	<li>jsmidgen: <a href="https://github.com/dingram/jsmidgen">https://github.com/dingram/jsmidgen</a>
+	<li>Font Awesome: <a href="http://fortawesome.github.io/Font-Awesome/">http://fortawesome.github.io/Font-Awesome/</a>
+	<li>Google Firebase URL Shortener: <a href="https://firebase.google.com/">https://firebase.google.com/</a>
+	<li>HTML5: Mozilla.org, W3C.org, Google.com og fleiri. <a href="http://en.wikipedia.org/wiki/HTML5">http://en.wikipedia.org/wiki/HTML5</a>
+</ul>
+
+</body>
+</html>

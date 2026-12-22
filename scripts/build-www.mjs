@@ -20,6 +20,8 @@ const ITEMS = [
   'GrooveEmbed.html',
   'gscribe_help.html',
   'gscribe_about.html',
+  'gscribe_help_is.html',
+  'gscribe_about_is.html',
   'js',
   'css',
   'MIDI.js',

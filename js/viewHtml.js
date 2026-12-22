@@ -6,6 +6,8 @@
 // context object / arguments, so GrooveWriter (which owns that state) delegates
 // its HTMLforStaffContainer / HTMLforPermutationOptions methods here.
 
+import { i18nAttr, i18nTitleAttr, t } from './i18n.js';
+
 export function buildStaffContainerHTML(baseindex, indexStartForNotes, ctx) {
   var newHTML =
     '\
@@ -18,7 +20,11 @@ export function buildStaffContainerHTML(baseindex, indexStartForNotes, ctx) {
     baseindex +
     ')" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, \'stickings\', ' +
     baseindex +
-    ')">STICKINGS</div>\
+    ')" ' +
+    i18nAttr('STICKINGS') +
+    '>' +
+    t('STICKINGS') +
+    '</div>\
 								</div>\
 								<div class="music-line-container">\n\
 									\
@@ -91,27 +97,47 @@ export function buildStaffContainerHTML(baseindex, indexStartForNotes, ctx) {
     baseindex +
     ')" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, \'hh\', ' +
     baseindex +
-    ')">Hi-hat</div>\
+    ')" ' +
+    i18nAttr('Hi-hat') +
+    '>' +
+    t('Hi-hat') +
+    '</div>\
 									<div class="tom-label" id="tom1-label" onClick="myGrooveWriter.noteLabelClick(event, \'tom1\', ' +
     baseindex +
     ')" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, \'tom1\', ' +
     baseindex +
-    ')">Tom</div>\
+    ')" ' +
+    i18nAttr('Tom') +
+    '>' +
+    t('Tom') +
+    '</div>\
 									<div class="snare-label" onClick="myGrooveWriter.noteLabelClick(event, \'snare\', ' +
     baseindex +
     ')" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, \'snare\', ' +
     baseindex +
-    ')">Snare</div>\
+    ')" ' +
+    i18nAttr('Snare') +
+    '>' +
+    t('Snare') +
+    '</div>\
 									<div class="tom-label" id="tom4-label" onClick="myGrooveWriter.noteLabelClick(event, \'tom4\', ' +
     baseindex +
     ')" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, \'tom4\', ' +
     baseindex +
-    ')">Tom</div>\
+    ')" ' +
+    i18nAttr('Tom') +
+    '>' +
+    t('Tom') +
+    '</div>\
 									<div class="kick-label" onClick="myGrooveWriter.noteLabelClick(event, \'kick\', ' +
     baseindex +
     ')" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, \'kick\', ' +
     baseindex +
-    ')">Kick</div>\
+    ')" ' +
+    i18nAttr('Kick') +
+    '>' +
+    t('Kick') +
+    '</div>\
 								</div>\
 								<div class="music-line-container">\
 									\
@@ -431,7 +457,9 @@ export function buildStaffContainerHTML(baseindex, indexStartForNotes, ctx) {
 
   if (ctx.numberOfMeasures > 1)
     newHTML +=
-      '<span title="Remove Measure" id="closeMeasureButton' +
+      '<span ' +
+      i18nTitleAttr('Remove Measure') +
+      ' id="closeMeasureButton' +
       baseindex +
       '" onClick="myGrooveWriter.closeMeasureButtonClick(' +
       baseindex +
@@ -441,7 +469,9 @@ export function buildStaffContainerHTML(baseindex, indexStartForNotes, ctx) {
   if (baseindex == ctx.numberOfMeasures)
     // add new measure button
     newHTML +=
-      '<span id="addMeasureButton" title="Add measure" onClick="myGrooveWriter.addMeasureButtonClick(event)"><i class="fa fa-plus"></i></span>';
+      '<span id="addMeasureButton" ' +
+      i18nTitleAttr('Add measure') +
+      ' onClick="myGrooveWriter.addMeasureButtonClick(event)"><i class="fa fa-plus"></i></span>';
 
   newHTML += '</div>';
 
@@ -531,7 +561,12 @@ export function buildPermutationOptionsHTML(permutationType, usingTriplets) {
       break;
   }
 
-  var newHTML = '<span id="PermutationOptionsHeader">Permutation Options</span>\n';
+  var newHTML =
+    '<span id="PermutationOptionsHeader" ' +
+    i18nAttr('Permutation Options') +
+    '>' +
+    t('Permutation Options') +
+    '</span>\n';
 
   newHTML += '<span class="PermutationOptionWrapper">';
 
@@ -549,8 +584,10 @@ export function buildPermutationOptionsHTML(permutationType, usingTriplets) {
       '" onClick="myGrooveWriter.permutationOptionClick(event)">' +
       '<label for="' +
       optionTypeArray[optionType].id +
-      '">' +
-      optionTypeArray[optionType].name +
+      '" ' +
+      i18nAttr(optionTypeArray[optionType].name) +
+      '>' +
+      t(optionTypeArray[optionType].name) +
       '</label>\n' +
       '</div>' +
       '<span class="permutationSubOptionContainer" id="' +
@@ -572,8 +609,10 @@ export function buildPermutationOptionsHTML(permutationType, usingTriplets) {
         '	<label for="' +
         optionTypeArray[optionType].subid +
         count +
-        '">' +
-        optionTypeArray[optionType].SubOptions[optionName] +
+        '" ' +
+        i18nAttr(optionTypeArray[optionType].SubOptions[optionName]) +
+        '>' +
+        t(optionTypeArray[optionType].SubOptions[optionName]) +
         '</label>' +
         '</span>';
     }

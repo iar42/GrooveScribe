@@ -85,7 +85,9 @@ describe('groove library HTML helpers', () => {
       const html = grooves.getGroovesAsHTML();
       expect(html.startsWith('<ul class="grooveListUL">')).toBe(true);
       // Category headers and leaf groove items.
-      expect(html).toContain('class="grooveListHeaderLI">Rock grooves</li>');
+      expect(html).toContain(
+        'class="grooveListHeaderLI" data-i18n="Rock grooves">Rock grooves</li>'
+      );
       expect(html).toContain('class="grooveListLI"');
       // Each leaf wires a loadNewGroove click carrying its URL.
       expect(html).toContain("myGrooveWriter.loadNewGroove('?TimeSig=");

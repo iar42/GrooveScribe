@@ -102,6 +102,8 @@ export default [
       'js/grooveData.js',
       'js/permutations.js',
       'js/viewHtml.js',
+      'js/i18n.js',
+      'js/locales/*.js',
       'js/gridState.js',
       'js/urlSerialization.js',
       'js/midiFile.js',

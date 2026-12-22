@@ -17,8 +17,8 @@ build step). A groove is encoded in the URL, rendered to sheet music as SVG
 
 | Command                | Expectation                                                                                                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm test`             | Vitest unit suite — **697 pass**                                                                                                                                            |
-| `npm run test:e2e`     | Playwright golden-master — **71 pass**. Byte-identical SVG+MIDI snapshots; this is the real proof that a refactor changed nothing functional. Finishes in <5 min by design. |
+| `npm test`             | Vitest unit suite — **722 pass**                                                                                                                                            |
+| `npm run test:e2e`     | Playwright golden-master — **77 pass**. Byte-identical SVG+MIDI snapshots; this is the real proof that a refactor changed nothing functional. Finishes in <5 min by design. |
 | `npm run lint`         | ESLint — **0 errors** (~82 SonarJS _warnings_ are an accepted refactor backlog, not failures)                                                                               |
 | `npm run typecheck`    | `tsc --noEmit` checkJs via JSDoc — ~296 known errors baseline; changes should be typecheck-**neutral**                                                                      |
 | `npm run knip`         | no unused exports/files                                                                                                                                                     |
@@ -70,6 +70,7 @@ Pure / low-coupling core (extracted from the two big files, imported back):
 - `gridState.js` — the DOM grid **read** layer: per-cell state (`is_*_on`/`get_*_state`)
   and whole-measure array readers (`get32NoteArrayFromClickableUI`, `muteArrayFromClickableUI`).
   Reads the ambient global `document`; caller state injected via ctx/callbacks.
+- `i18n.js` + `locales/<code>.js` — interface translation (English + Icelandic); see "Translations".
 
 Entry/support: `main.js` (index.html bootstrap, wires `window.myGrooveWriter` etc.),
 `grooves.js` (built-in groove library).
@@ -80,6 +81,19 @@ Entry/support: `main.js` (index.html bootstrap, wires `window.myGrooveWriter` et
   `groove_display/`). Legacy source is loaded via `tests/helpers/` shims. See `tests/README.md`.
 - `tests-e2e/` — Playwright (Chromium). `golden-master.spec.js` snapshots SVG+MIDI for a
   groove corpus; `fixtures.js` blocks non-localhost requests for hermetic runs.
+
+## Translations (i18n)
+
+- The **English text is the lookup key**; anything missing from a catalog shows in English.
+  Language: `?lang=xx` (that page load only) → saved choice (localStorage) → browser → English.
+- New static markup: add an empty `data-i18n` (or `data-i18n-title`) to the leaf element holding the
+  text. New JS strings: `t('…')` with a string literal and `{placeholder}`s, never concatenated
+  sentences; generated HTML also carries `i18nAttr('…')` so it can be switched live.
+- `tests/i18n.test.js` fails if a UI string is missing from a catalog, or a catalog entry is unused.
+  Changing English wording means updating the key in every `js/locales/*.js`.
+- New language: copy `js/locales/is.js`, register it in `js/i18n.js` and in `CATALOGS` in the test,
+  translate the help/about pages (`gscribe_help_xx.html`) and list them in `scripts/build-www.mjs`.
+- Never translate anything that feeds grooveData, URLs or MIDI.
 
 ## Conventions & gotchas
 

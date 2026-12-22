@@ -3,6 +3,7 @@
 // triplet / sticking-count helpers that remain in GrooveUtils; the internal
 // helpers below are pure. GrooveUtils delegates its ABC methods here.
 
+import { t } from './i18n.js';
 import { constant_NUMBER_OF_TOMS } from './constants.js';
 import {
   isTripletDivisionFromNotesPerMeasure,
@@ -712,11 +713,41 @@ export function get_top_ABC_BoilerPlate(
       'x8 x8 x8 x8 x8 x8 x8 x8 ||\n' +
       'V:Hands stem=up \n' +
       '%%voicemap drum\n' +
-      '"^Hi-Hat"^g4 "^Open"!open!^g4 ' +
-      '"^Crash"^c\'4 "^Stacker"^d\'4 "^Ride"^A\'4 "^Ride Bell"^B\'4 x2 "^Tom"e4 "^Tom"A4 "^Snare"c4 "^Buzz"!///!c4 "^Cross"^c4 "^Ghost  "!(.!!).!c4 "^Flam"{/c}c4  x10 ||\n' +
+      '"^' +
+      t('Hi-Hat') +
+      '"^g4 "^' +
+      t('Open') +
+      '"!open!^g4 ' +
+      '"^' +
+      t('Crash') +
+      '"^c\'4 "^' +
+      t('Stacker') +
+      '"^d\'4 "^' +
+      t('Ride') +
+      '"^A\'4 "^' +
+      t('Ride Bell') +
+      '"^B\'4 x2 "^' +
+      t('Tom') +
+      '"e4 "^' +
+      t('Tom') +
+      '"A4 "^' +
+      t('Snare') +
+      '"c4 "^' +
+      t('Buzz') +
+      '"!///!c4 "^' +
+      t('Cross') +
+      '"^c4 "^' +
+      t('Ghost') +
+      '  "!(.!!).!c4 "^' +
+      t('Flam') +
+      '"{/c}c4  x10 ||\n' +
       'V:Feet stem=down \n' +
       '%%voicemap drum\n' +
-      'x52 "^Kick"F4 "^HH foot"^d,4 x4 ||\n' +
+      'x52 "^' +
+      t('Kick') +
+      '"F4 "^' +
+      t('HH foot') +
+      '"^d,4 x4 ||\n' +
       'T:\n';
   }
 

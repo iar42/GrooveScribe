@@ -16,6 +16,7 @@ import {
   constant_ABC_KI_SandK,
   constant_ABC_KI_Splash,
 } from './constants.js';
+import { t } from './i18n.js';
 
 // Sections that print together under one heading (e.g. "Singles" = sections 1-4).
 // Section 0 (ostinato) and 15 (quads) stand alone and already carry their own heading/closing bar.
@@ -46,7 +47,7 @@ export function get_permutation_pre_ABC(section, showTitle) {
   if (!showTitle || abc.startsWith('T: ')) return abc;
 
   const group = PERMUTATION_GROUPS.find((g) => section >= g.first && section <= g.last);
-  return group ? 'T: \nP: ' + group.title + '\n' + abc : abc;
+  return group ? 'T: \nP: ' + t(group.title) + '\n' + abc : abc;
 }
 
 function pre_ABC_for_section(section) {
@@ -54,10 +55,10 @@ function pre_ABC_for_section(section) {
 
   switch (section) {
     case 0:
-      abc += 'P:Ostinato\n%\n%\n%Just the Ositnato\n';
+      abc += 'P:' + t('Ostinato') + '\n%\n%\n%Just the Ositnato\n';
       break;
     case 1:
-      abc += 'T: \nP: Singles\n%\n%\n% singles on the "1"\n%\n';
+      abc += 'T: \nP: ' + t('Singles') + '\n%\n%\n% singles on the "1"\n%\n';
       break;
     case 2:
       abc += '%\n%\n% singles on the "e"\n%\n';
@@ -69,7 +70,7 @@ function pre_ABC_for_section(section) {
       abc += '%\n%\n% singles on the "a"\n%\n';
       break;
     case 5:
-      abc += 'T: \nP: Doubles\n%\n%\n% doubles on the "1"\n%\n';
+      abc += 'T: \nP: ' + t('Doubles') + '\n%\n%\n% doubles on the "1"\n%\n';
       break;
     case 6:
       abc += '%\n%\n% doubles on the "e"\n%\n';
@@ -81,13 +82,13 @@ function pre_ABC_for_section(section) {
       abc += '%\n%\n% doubles on the "a"\n%\n';
       break;
     case 9:
-      abc += 'T: \nP: Down/Up Beats\n%\n%\n% upbeats on the "1"\n%\n';
+      abc += 'T: \nP: ' + t('Down/Up Beats') + '\n%\n%\n% upbeats on the "1"\n%\n';
       break;
     case 10:
       abc += '%\n%\n% downbeats on the "e"\n%\n';
       break;
     case 11:
-      abc += 'T: \nP: Triples\n%\n%\n% triples on the "1"\n%\n';
+      abc += 'T: \nP: ' + t('Triples') + '\n%\n%\n% triples on the "1"\n%\n';
       break;
     case 12:
       abc += '%\n%\n% triples on the "e"\n%\n';
@@ -99,7 +100,7 @@ function pre_ABC_for_section(section) {
       abc += '%\n%\n% triples on the "a"\n%\n';
       break;
     case 15:
-      abc += 'T: \nP: Quads\n%\n%\n% quads\n%\n';
+      abc += 'T: \nP: ' + t('Quads') + '\n%\n%\n% quads\n%\n';
       break;
     default:
       abc += '\nT: Error: No index passed\n';

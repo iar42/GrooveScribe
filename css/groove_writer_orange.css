@@ -144,6 +144,15 @@ body {
 .rightButtons {
   margin: 0px 6px;
 }
+@media only screen and (max-width: 860px) {
+  /* keep the top nav on one row: the language button shrinks to its icon */
+  .rightButtons {
+    margin: 0px 2px;
+  }
+  #languageCode {
+    display: none;
+  }
+}
 .metronomeButton:hover,
 .rightButtons:hover,
 .metronomeButton.selected:hover,
@@ -921,6 +930,7 @@ body {
 }
 #permutationContextMenu,
 #helpContextMenu,
+#languageContextMenu,
 #metronomeOptionsContextMenu,
 #metronomeOptionsOffsetClickContextMenu {
   position: fixed;

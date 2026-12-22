@@ -1,60 +1,60 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`HTMLforPermutationOptions > "kick_16ths" permutation type (straight 4/4, default 16th division) > renders the Skip-first-notes, Ostinato, Singles, Doubles, Downbeats/Upbeats, Triples and Quads groups 1`] = `
-"<span id="PermutationOptionsHeader">Permutation Options</span>
+"<span id="PermutationOptionsHeader" data-i18n="Permutation Options">Permutation Options</span>
 <span class="PermutationOptionWrapper"><div class="PermutationOptionGroup" id="PermuationOptionsSkipSomeFirstNotesGroup">
 <div class="PermutationOption">
-<input  type="checkbox" class="myCheckbox" id="PermuationOptionsSkipSomeFirstNotes" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsSkipSomeFirstNotes">Simplify multiple kicks</label>
+<input  type="checkbox" class="myCheckbox" id="PermuationOptionsSkipSomeFirstNotes" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsSkipSomeFirstNotes" data-i18n="Simplify multiple kicks">Simplify multiple kicks</label>
 </div><span class="permutationSubOptionContainer" id="">
 	</span>
 </div>
 <div class="PermutationOptionGroup" id="PermuationOptionsOstinatoGroup">
 <div class="PermutationOption">
-<input  type="checkbox" class="myCheckbox" id="PermuationOptionsOstinato" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsOstinato">Ostinato</label>
+<input  type="checkbox" class="myCheckbox" id="PermuationOptionsOstinato" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsOstinato" data-i18n="Ostinato">Ostinato</label>
 </div><span class="permutationSubOptionContainer" id="PermuationOptionsOstinato_sub">
 	</span>
 </div>
 <div class="PermutationOptionGroup" id="PermuationOptionsSinglesGroup">
 <div class="PermutationOption">
-<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsSingles">Singles</label>
+<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsSingles" data-i18n="Singles">Singles</label>
 </div><span class="permutationSubOptionContainer" id="PermuationOptionsSingles_sub">
 <span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub1">1</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub2">e</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub3" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub3">&</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub4" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub4">a</label></span>	</span>
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub1" data-i18n="1">1</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub2" data-i18n="e">e</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub3" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub3" data-i18n="&amp;">&</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsSingles_sub4" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsSingles_sub4" data-i18n="a">a</label></span>	</span>
 </div>
 <div class="PermutationOptionGroup" id="PermuationOptionsDoublesGroup">
 <div class="PermutationOption">
-<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsDoubles">Doubles</label>
+<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsDoubles" data-i18n="Doubles">Doubles</label>
 </div><span class="permutationSubOptionContainer" id="PermuationOptionsDoubles_sub">
 <span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub1">1</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub2">e</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub3" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub3">&</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub4" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub4">a</label></span>	</span>
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub1" data-i18n="1">1</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub2" data-i18n="e">e</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub3" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub3" data-i18n="&amp;">&</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsDoubles_sub4" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsDoubles_sub4" data-i18n="a">a</label></span>	</span>
 </div>
 <div class="PermutationOptionGroup" id="PermuationOptionsUpsDownsGroup">
 <div class="PermutationOption">
-<input  type="checkbox" class="myCheckbox" id="PermuationOptionsUpsDowns" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsUpsDowns">Downbeats/Upbeats</label>
+<input  type="checkbox" class="myCheckbox" id="PermuationOptionsUpsDowns" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsUpsDowns" data-i18n="Downbeats/Upbeats">Downbeats/Upbeats</label>
 </div><span class="permutationSubOptionContainer" id="PermuationOptionsUpsDowns_sub">
 <span class="PermutationSubOption">
-	<input  type="checkbox" class="myCheckbox" id="PermuationOptionsUpsDowns_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsUpsDowns_sub1">downs</label></span><span class="PermutationSubOption">
-	<input  type="checkbox" class="myCheckbox" id="PermuationOptionsUpsDowns_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsUpsDowns_sub2">ups</label></span>	</span>
+	<input  type="checkbox" class="myCheckbox" id="PermuationOptionsUpsDowns_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsUpsDowns_sub1" data-i18n="downs">downs</label></span><span class="PermutationSubOption">
+	<input  type="checkbox" class="myCheckbox" id="PermuationOptionsUpsDowns_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsUpsDowns_sub2" data-i18n="ups">ups</label></span>	</span>
 </div>
 <div class="PermutationOptionGroup" id="PermuationOptionsTriplesGroup">
 <div class="PermutationOption">
-<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsTriples">Triples</label>
+<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsTriples" data-i18n="Triples">Triples</label>
 </div><span class="permutationSubOptionContainer" id="PermuationOptionsTriples_sub">
 <span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub1">1</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub2">e</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub3" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub3">&</label></span><span class="PermutationSubOption">
-	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub4" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub4">a</label></span>	</span>
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub1" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub1" data-i18n="1">1</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub2" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub2" data-i18n="e">e</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub3" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub3" data-i18n="&amp;">&</label></span><span class="PermutationSubOption">
+	<input checked type="checkbox" class="myCheckbox" id="PermuationOptionsTriples_sub4" onClick="myGrooveWriter.permutationSubOptionClick(event)">	<label for="PermuationOptionsTriples_sub4" data-i18n="a">a</label></span>	</span>
 </div>
 <div class="PermutationOptionGroup" id="PermuationOptionsQuadsGroup">
 <div class="PermutationOption">
-<input  type="checkbox" class="myCheckbox" id="PermuationOptionsQuads" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsQuads">Quads</label>
+<input  type="checkbox" class="myCheckbox" id="PermuationOptionsQuads" onClick="myGrooveWriter.permutationOptionClick(event)"><label for="PermuationOptionsQuads" data-i18n="Quads">Quads</label>
 </div><span class="permutationSubOptionContainer" id="PermuationOptionsQuads_sub">
 	</span>
 </div>
@@ -63,7 +63,7 @@ exports[`HTMLforPermutationOptions > "kick_16ths" permutation type (straight 4/4
 `;
 
 exports[`HTMLforStaffContainer > canonical default grid (4/4, 16th notes, 1 measure, baseindex 1, indexStart 0) > pins the exact generated markup 1`] = `
-"						<div class="staff-container" id="staff-container1">							<div class="stickings-row-container">								<div class="line-labels">									<div class="stickings-label" onClick="myGrooveWriter.noteLabelClick(event, 'stickings', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'stickings', 1)">STICKINGS</div>								</div>								<div class="music-line-container">
+"						<div class="staff-container" id="staff-container1">							<div class="stickings-row-container">								<div class="line-labels">									<div class="stickings-label" onClick="myGrooveWriter.noteLabelClick(event, 'stickings', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'stickings', 1)" data-i18n="STICKINGS">STICKINGS</div>								</div>								<div class="music-line-container">
 																		<div class="notes-container">
 										<div class="stickings-container">											<div class="opening_note_space"> </div>														<div id="sticking0" class="sticking">
 															<div class="sticking_right note_part"  id="sticking_right0"  onClick="myGrooveWriter.noteLeftClick(event, 'sticking', 0)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteRightClick(event, 'sticking', 0)" onmouseenter="myGrooveWriter.noteOnMouseEnter(event, 'sticking', 0)">R</div>
@@ -167,7 +167,7 @@ exports[`HTMLforStaffContainer > canonical default grid (4/4, 16th notes, 1 meas
 													<div class="end_note_space"></div>
 </div>
 									</div>								</div>							</div>
-							<span class="notes-row-container">								<div class="line-labels">									<div class="hh-label" onClick="myGrooveWriter.noteLabelClick(event, 'hh', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'hh', 1)">Hi-hat</div>									<div class="tom-label" id="tom1-label" onClick="myGrooveWriter.noteLabelClick(event, 'tom1', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'tom1', 1)">Tom</div>									<div class="snare-label" onClick="myGrooveWriter.noteLabelClick(event, 'snare', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'snare', 1)">Snare</div>									<div class="tom-label" id="tom4-label" onClick="myGrooveWriter.noteLabelClick(event, 'tom4', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'tom4', 1)">Tom</div>									<div class="kick-label" onClick="myGrooveWriter.noteLabelClick(event, 'kick', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'kick', 1)">Kick</div>								</div>								<div class="music-line-container">																		<div class="notes-container">									<div class="staff-line-1"></div>									<div class="staff-line-2"></div>									<div class="staff-line-3"></div>									<div class="staff-line-4"></div>									<div class="staff-line-5"></div>
+							<span class="notes-row-container">								<div class="line-labels">									<div class="hh-label" onClick="myGrooveWriter.noteLabelClick(event, 'hh', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'hh', 1)" data-i18n="Hi-hat">Hi-hat</div>									<div class="tom-label" id="tom1-label" onClick="myGrooveWriter.noteLabelClick(event, 'tom1', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'tom1', 1)" data-i18n="Tom">Tom</div>									<div class="snare-label" onClick="myGrooveWriter.noteLabelClick(event, 'snare', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'snare', 1)" data-i18n="Snare">Snare</div>									<div class="tom-label" id="tom4-label" onClick="myGrooveWriter.noteLabelClick(event, 'tom4', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'tom4', 1)" data-i18n="Tom">Tom</div>									<div class="kick-label" onClick="myGrooveWriter.noteLabelClick(event, 'kick', 1)" oncontextmenu="event.preventDefault(); myGrooveWriter.noteLabelClick(event, 'kick', 1)" data-i18n="Kick">Kick</div>								</div>								<div class="music-line-container">																		<div class="notes-container">									<div class="staff-line-1"></div>									<div class="staff-line-2"></div>									<div class="staff-line-3"></div>									<div class="staff-line-4"></div>									<div class="staff-line-5"></div>
 										<div class="background-highlight-container">											<div class="opening_note_space"> </div>						<div id="bg-highlight0" class="bg-highlight" >												</div>
 						<div id="bg-highlight1" class="bg-highlight" >												</div>
 						<div id="bg-highlight2" class="bg-highlight" >												</div>
@@ -289,5 +289,5 @@ exports[`HTMLforStaffContainer > canonical default grid (4/4, 16th notes, 1 meas
 													<span class="unmuteKickButton" id="unmutekickButton1" onClick='myGrooveWriter.muteInstrument("kick", 1, false)'><span class="fa-stack unmuteStack"><i class="fa fa-ban fa-stack-2x" style="color:red"></i><i class="fa fa-volume-down fa-stack-1x"></i></span><div class="end_note_space"></div>
 </div>
 								</div>							</div>						</span>
-<span class="closeMeasureButton"><i class="fa">&nbsp;&nbsp;&nbsp;</i></span><span id="addMeasureButton" title="Add measure" onClick="myGrooveWriter.addMeasureButtonClick(event)"><i class="fa fa-plus"></i></span></div>"
+<span class="closeMeasureButton"><i class="fa">&nbsp;&nbsp;&nbsp;</i></span><span id="addMeasureButton" title="Add measure" data-i18n-title="Add measure" onClick="myGrooveWriter.addMeasureButtonClick(event)"><i class="fa fa-plus"></i></span></div>"
 `;

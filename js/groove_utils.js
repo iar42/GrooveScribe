@@ -60,6 +60,7 @@ import {
   is_touch_device as _is_touch_device,
 } from './browserInfo.js';
 import { createGrooveData } from './grooveData.js';
+import { i18nAttr, i18nTitleAttr, t } from './i18n.js';
 import {
   getQueryVariableFromString as _getQueryVariableFromString,
   getGrooveDataFromUrlString as _urlParse,
@@ -1207,11 +1208,16 @@ function GrooveUtils() {
         (totalTime.getSeconds() < 10 ? '0' : '') +
         totalTime.getSeconds();
       TotalPlayTime.innerHTML =
-        'Total Play Time: <span class="totalTimeNum">' +
+        t('Total Play Time:') +
+        ' <span class="totalTimeNum">' +
         time_string +
-        '</span> notes: <span class="totalTimeNum">' +
+        '</span> ' +
+        t('notes:') +
+        ' <span class="totalTimeNum">' +
         global_total_midi_notes +
-        '</span> repetitions: <span class="totalTimeNum">' +
+        '</span> ' +
+        t('repetitions:') +
+        ' <span class="totalTimeNum">' +
         global_total_midi_repeats +
         '</span>';
     }
@@ -1691,7 +1697,9 @@ function GrooveUtils() {
       '	<div class="playerControlsRow" id="playerControlsRow' +
       root.grooveUtilsUniqueIndex +
       '">' +
-      '		<span title="Play/Pause" class="midiPlayImage" id="midiPlayImage' +
+      '		<span ' +
+      i18nTitleAttr('Play/Pause') +
+      ' class="midiPlayImage" id="midiPlayImage' +
       root.grooveUtilsUniqueIndex +
       '"></span>' +
       '       <span class="MIDIPlayTime" id="MIDIPlayTime' +
@@ -1703,7 +1711,9 @@ function GrooveUtils() {
     if (expandable)
       newHTML +=
         '' +
-        '       <span title="Metronome controls" class="midiMetronomeMenu" id="midiMetronomeMenu' +
+        '       <span ' +
+        i18nTitleAttr('Metronome controls') +
+        ' class="midiMetronomeMenu" id="midiMetronomeMenu' +
         root.grooveUtilsUniqueIndex +
         '">' +
         addInlineMetronomeSVG() +
@@ -1714,7 +1724,11 @@ function GrooveUtils() {
       root.grooveUtilsUniqueIndex +
       '">' +
       '			<div class="tempoRow">' +
-      '				<span class="tempoLabel">BPM</span>' +
+      '				<span class="tempoLabel" ' +
+      i18nAttr('BPM') +
+      '>' +
+      t('BPM') +
+      '</span>' +
       '				<input type="text" for="tempo" class="tempoTextField" pattern="\\d+" id="tempoTextField' +
       root.grooveUtilsUniqueIndex +
       '" value="80"></input>' +
@@ -1725,7 +1739,11 @@ function GrooveUtils() {
       '" list="tempoSettings">' +
       '			</div>' +
       '			<div class="swingRow">' +
-      '				<span class="swingLabel">SWING</span>' +
+      '				<span class="swingLabel" ' +
+      i18nAttr('SWING') +
+      '>' +
+      t('SWING') +
+      '</span>' +
       '				<span for="swingAmount" class="swingOutput" id="swingOutput' +
       root.grooveUtilsUniqueIndex +
       '">0% swing</span>' +
@@ -1739,12 +1757,16 @@ function GrooveUtils() {
 
     if (expandable)
       newHTML +=
-        '       <span title="Expand full screen in GrooveScribe" class="midiGSLogo" id="midiGSLogo' +
+        '       <span ' +
+        i18nTitleAttr('Expand full screen in GrooveScribe') +
+        ' class="midiGSLogo" id="midiGSLogo' +
         root.grooveUtilsUniqueIndex +
         '">' +
         addInLineGScribeLogoLoneGSVG() +
         '       </span>' +
-        '		<span title="Expand/Retract player" class="midiExpandImage" id="midiExpandImage' +
+        '		<span ' +
+        i18nTitleAttr('Expand/Retract player') +
+        ' class="midiExpandImage" id="midiExpandImage' +
         root.grooveUtilsUniqueIndex +
         '"></span>';
 

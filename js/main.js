@@ -10,6 +10,7 @@
 import { GrooveWriter } from './groove_writer.js';
 import { GrooveUtils } from './groove_utils.js';
 import { grooves } from './grooves.js';
+import { getAvailableLanguages, i18nAttr, t, translatePage } from './i18n.js';
 
 // Inline HTML handlers (onclick="myGrooveWriter.…") and other consumers still
 // reference these as globals, so expose them on window.
@@ -52,7 +53,11 @@ if (!utils.grooveDBAuthoring) {
   replaceSlot(
     'viewEditSwitchSlot',
     '<span class="left-button" onclick="myGrooveWriter.swapViewEditMode();">' +
-      '<span class="left-button-content"><span id="view-edit-switch">Switch to EDIT mode</span></span></span>'
+      '<span class="left-button-content"><span id="view-edit-switch" ' +
+      i18nAttr('Switch to EDIT mode') +
+      '>' +
+      t('Switch to EDIT mode') +
+      '</span></span></span>'
   );
 }
 if (utils.is_touch_device()) {
@@ -60,7 +65,11 @@ if (utils.is_touch_device()) {
     'advancedEditSlot',
     '<span class="left-button edit-block" id="advancedEditAnchor" ' +
       'onclick="event.preventDefault(); myGrooveWriter.toggleAdvancedEdit()">' +
-      '<span class="left-button-content">Advanced Edit</span></span>'
+      '<span class="left-button-content" ' +
+      i18nAttr('Advanced Edit') +
+      '>' +
+      t('Advanced Edit') +
+      '</span></span>'
   );
 }
 
@@ -74,6 +83,20 @@ for (let m = 1; m <= myGrooveWriter.numberOfMeasures(); m++) {
 fillContainer('measureContainer', gridHTML);
 
 fillContainer('grooveListWrapper', grooves.getGroovesAsHTML());
+
+fillContainer(
+  'languageContextMenu',
+  getAvailableLanguages()
+    .map(
+      ({ code, name }) =>
+        `<li lang="${code}" onclick="myGrooveWriter.languageMenuPopupClick('${code}');">${name}</li>`
+    )
+    .join('')
+);
+
+// Translate the static markup now that the page is assembled.
+translatePage();
+myGrooveWriter.updateLanguageLabel();
 
 // Initialize the notes/player once the page has fully loaded (matches the
 // original window.onload handler).
